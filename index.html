@@ -3,260 +3,393 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChatApp — Real Time</title>
+<title>ChatApp</title>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-  body { background: #f0f2f5; height: 100vh; display: flex; align-items: center; justify-content: center; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#075E54 0%,#128C7E 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
 
-  /* LOGIN SCREEN */
-  #login-screen {
-    background: #fff;
-    border-radius: 16px;
-    padding: 40px 36px;
-    width: 360px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-    text-align: center;
-  }
-  #login-screen .logo { font-size: 48px; margin-bottom: 8px; }
-  #login-screen h1 { font-size: 22px; font-weight: 700; color: #111; margin-bottom: 4px; }
-  #login-screen p { font-size: 13px; color: #888; margin-bottom: 28px; }
-  #login-screen input {
-    width: 100%; padding: 13px 16px; border-radius: 10px;
-    border: 1.5px solid #e0e0e0; font-size: 15px; color: #222;
-    outline: none; margin-bottom: 12px; transition: border .2s;
-  }
-  #login-screen input:focus { border-color: #25D366; }
-  #login-screen button {
-    width: 100%; padding: 13px; border-radius: 10px;
-    background: #25D366; color: #fff; font-size: 15px;
-    font-weight: 600; border: none; cursor: pointer; transition: background .2s;
-  }
-  #login-screen button:hover { background: #1ebe5d; }
+/* LOGIN */
+#login-screen{background:#fff;border-radius:20px;padding:40px 32px;width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.app-logo{font-size:56px;margin-bottom:8px}
+#login-screen h1{font-size:24px;font-weight:700;color:#075E54;margin-bottom:4px}
+#login-screen p{font-size:13px;color:#999;margin-bottom:28px}
+.input-group{position:relative;margin-bottom:14px}
+.input-group span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
+.input-group input{width:100%;padding:13px 16px 13px 44px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:15px;color:#222;outline:none;transition:border .2s}
+.input-group input:focus{border-color:#25D366}
+.login-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;letter-spacing:.5px;margin-top:4px}
+.login-btn:hover{opacity:.92}
 
-  /* WAITING SCREEN */
-  #wait-screen {
-    background: #fff; border-radius: 16px; padding: 40px 36px;
-    width: 380px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); text-align: center; display: none;
-  }
-  #wait-screen h2 { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 6px; }
-  #wait-screen p { font-size: 13px; color: #888; margin-bottom: 20px; }
-  .room-box {
-    background: #f0fdf4; border: 2px dashed #25D366; border-radius: 12px;
-    padding: 16px; margin-bottom: 20px;
-  }
-  .room-box span { font-size: 28px; font-weight: 700; color: #25D366; letter-spacing: 3px; }
-  .copy-btn {
-    display: inline-block; margin-top: 8px; padding: 6px 18px;
-    background: #25D366; color: #fff; border-radius: 8px;
-    font-size: 13px; cursor: pointer; border: none; font-weight: 600;
-  }
-  .divider { color: #ccc; margin: 16px 0; font-size: 13px; }
-  #wait-screen input {
-    width: 100%; padding: 12px 16px; border-radius: 10px;
-    border: 1.5px solid #e0e0e0; font-size: 15px; color: #222;
-    outline: none; margin-bottom: 10px; text-align: center; letter-spacing: 2px;
-    text-transform: uppercase; transition: border .2s;
-  }
-  #wait-screen input:focus { border-color: #25D366; }
-  #join-btn {
-    width: 100%; padding: 13px; border-radius: 10px;
-    background: #128C7E; color: #fff; font-size: 15px;
-    font-weight: 600; border: none; cursor: pointer;
-  }
-  #status-msg { font-size: 13px; color: #888; margin-top: 12px; min-height: 20px; }
+/* WAIT */
+#wait-screen{background:#fff;border-radius:20px;padding:36px 30px;width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);display:none}
+#wait-screen h2{font-size:20px;font-weight:700;color:#111;margin-bottom:6px}
+#wait-screen p{font-size:13px;color:#999;margin-bottom:22px;line-height:1.6}
+.room-card{background:linear-gradient(135deg,#f0fdf4,#e8f8f0);border:2px dashed #25D366;border-radius:14px;padding:20px;margin-bottom:18px}
+.room-card .label{font-size:12px;color:#666;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.room-id-big{font-size:34px;font-weight:800;color:#075E54;letter-spacing:6px;display:block;margin-bottom:10px}
+.copy-btn{background:#25D366;color:#fff;border:none;padding:8px 22px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer}
+.copy-btn:hover{background:#1ebe5d}
+.or-divider{color:#ccc;font-size:13px;margin:16px 0;display:flex;align-items:center;gap:10px}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:#eee}
+#join-input{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:18px;font-weight:700;color:#075E54;text-align:center;letter-spacing:4px;text-transform:uppercase;outline:none;margin-bottom:12px;transition:border .2s}
+#join-input:focus{border-color:#128C7E}
+#join-btn{width:100%;padding:13px;border-radius:12px;background:#075E54;color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer}
+#join-btn:hover{background:#054d43}
+#status-txt{font-size:13px;color:#999;margin-top:14px;min-height:20px}
+.pulse{animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
-  /* CHAT SCREEN */
-  #chat-screen {
-    display: none; flex-direction: column;
-    width: 420px; height: 620px;
-    background: #fff; border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.12); overflow: hidden;
-  }
-  #chat-header {
-    background: #075E54; padding: 14px 18px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .h-avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: #25D366; display: flex; align-items: center;
-    justify-content: center; font-weight: 700; font-size: 16px; color: #fff;
-  }
-  .h-info .h-name { font-size: 16px; font-weight: 600; color: #fff; }
-  .h-info .h-status { font-size: 12px; color: #a8d5c2; }
-  #messages {
-    flex: 1; overflow-y: auto; padding: 14px 16px;
-    display: flex; flex-direction: column; gap: 6px;
-    background: #ECE5DD;
-  }
-  .msg { max-width: 72%; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 1.5; word-break: break-word; }
-  .msg .time { font-size: 11px; margin-top: 3px; text-align: right; }
-  .msg.sent { align-self: flex-end; background: #DCF8C6; color: #111; border-bottom-right-radius: 3px; }
-  .msg.sent .time { color: #777; }
-  .msg.recv { align-self: flex-start; background: #fff; color: #111; border-bottom-left-radius: 3px; }
-  .msg.recv .time { color: #aaa; }
-  .msg.system { align-self: center; background: rgba(0,0,0,0.08); color: #555; font-size: 12px; padding: 4px 14px; border-radius: 20px; }
-  #input-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 10px 12px; background: #f0f0f0; border-top: 1px solid #e0e0e0;
-  }
-  #msg-input {
-    flex: 1; padding: 10px 16px; border-radius: 24px;
-    border: none; background: #fff; font-size: 14px; color: #222;
-    outline: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  }
-  #send-btn {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: #25D366; border: none; color: #fff;
-    font-size: 20px; cursor: pointer; display: flex;
-    align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  #send-btn:active { transform: scale(0.93); }
+/* CHAT */
+#chat-screen{display:none;flex-direction:column;width:430px;height:650px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+#chat-header{background:linear-gradient(135deg,#075E54,#128C7E);padding:14px 18px;display:flex;align-items:center;gap:12px}
+.h-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0}
+.h-av.online{box-shadow:0 0 0 3px #25D366}
+.h-info .h-name{font-size:16px;font-weight:700;color:#fff}
+.h-info .h-st{font-size:12px;color:rgba(255,255,255,0.75)}
+.h-right{margin-left:auto;display:flex;gap:6px}
+.h-icon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+#messages{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:5px;background:#ECE5DD}
+#messages::-webkit-scrollbar{width:4px}
+#messages::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
+.msg{max-width:75%;display:flex;flex-direction:column}
+.msg.sent{align-self:flex-end;align-items:flex-end}
+.msg.recv{align-self:flex-start;align-items:flex-start}
+.bubble{padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.55;word-break:break-word;position:relative}
+.msg.sent .bubble{background:#DCF8C6;color:#111;border-bottom-right-radius:3px}
+.msg.recv .bubble{background:#fff;color:#111;border-bottom-left-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.msg-meta{display:flex;align-items:center;gap:4px;margin-top:2px;padding:0 3px}
+.msg-time{font-size:11px;color:#999}
+.ticks{font-size:13px;color:#53bdeb}
+.msg.system{align-self:center;background:rgba(0,0,0,0.07);color:#555;font-size:12px;padding:4px 16px;border-radius:20px;max-width:90%}
+.typing-bubble{align-self:flex-start}
+.typing-dots{display:flex;gap:4px;padding:10px 14px;background:#fff;border-radius:14px;border-bottom-left-radius:3px}
+.typing-dots span{width:8px;height:8px;border-radius:50%;background:#bbb;animation:bounce .9s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* INPUT AREA */
+#input-area{background:#f0f0f0;border-top:1px solid #ddd}
+#emoji-picker{display:none;background:#fff;border-top:1px solid #eee;padding:10px 12px;flex-wrap:wrap;gap:6px;max-height:160px;overflow-y:auto}
+#emoji-picker span{font-size:22px;cursor:pointer;padding:4px;border-radius:6px;transition:background .15s;user-select:none}
+#emoji-picker span:hover{background:#f0f0f0}
+#input-row{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.in-icon{width:38px;height:38px;border-radius:50%;background:none;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#555;transition:background .15s;flex-shrink:0}
+.in-icon:hover{background:#e0e0e0;border-radius:50%}
+#msg-input{flex:1;padding:10px 16px;border-radius:24px;border:none;background:#fff;font-size:14px;color:#222;outline:none;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+#send-btn{width:42px;height:42px;border-radius:50%;background:#25D366;border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .1s,background .15s}
+#send-btn:hover{background:#1ebe5d}
+#send-btn:active{transform:scale(0.9)}
+
+/* NOTIFICATION */
+.notif{position:fixed;top:16px;right:16px;background:#075E54;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);z-index:999;animation:slideIn .3s ease;pointer-events:none}
+@keyframes slideIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* DARK BG WALLPAPER PATTERN */
+#messages{background-color:#ECE5DD;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="login-screen">
-  <div class="logo">💬</div>
+  <div class="app-logo">💬</div>
   <h1>ChatApp</h1>
   <p>Real-time chat — koi account nahi chahiye</p>
-  <input type="text" id="user-name" placeholder="Apna naam likho" maxlength="20">
-  <input type="tel" id="user-phone" placeholder="Apna phone number (optional)" maxlength="15">
-  <button onclick="doLogin()">Aage Badho →</button>
+  <div class="input-group">
+    <span>👤</span>
+    <input type="text" id="inp-name" placeholder="Apna naam likho" maxlength="20">
+  </div>
+  <div class="input-group">
+    <span>📱</span>
+    <input type="tel" id="inp-phone" placeholder="Phone number (optional)" maxlength="15">
+  </div>
+  <button class="login-btn" onclick="doLogin()">Start Chatting →</button>
 </div>
 
-<!-- WAIT / CONNECT -->
+<!-- WAIT -->
 <div id="wait-screen">
-  <h2>👋 Hello, <span id="display-name"></span>!</h2>
-  <p>Neeche apna Room ID dosto ko share karo <b>ya</b> dost ka Room ID daalo aur connect karo</p>
-  <div class="room-box">
-    <div style="font-size:13px;color:#555;margin-bottom:4px">Tera Room ID</div>
-    <span id="my-room-id">---</span><br>
-    <button class="copy-btn" onclick="copyRoom()">📋 Copy ID</button>
+  <h2>👋 Salam, <span id="disp-name"></span>!</h2>
+  <p>Apna <b>Room ID</b> dost ko share karo<br>ya dost ka Room ID daalo aur connect karo</p>
+  <div class="room-card">
+    <div class="label">Tera Room ID</div>
+    <span class="room-id-big" id="my-rid">...</span>
+    <button class="copy-btn" onclick="copyId()">📋 Copy ID</button>
   </div>
-  <div class="divider">— YA —</div>
-  <input type="text" id="friend-room-input" placeholder="Dost ka Room ID daalo" maxlength="6">
-  <button id="join-btn" onclick="connectFriend()">Dost Se Connect Karo 🔗</button>
-  <div id="status-msg">⏳ Dost ka intezaar hai...</div>
+  <div class="or-divider">YA</div>
+  <input type="text" id="join-input" placeholder="XXXXXX" maxlength="6">
+  <button id="join-btn" onclick="joinRoom()">🔗 Dost Se Connect Karo</button>
+  <div id="status-txt" class="pulse">⏳ Dost ka intezaar hai...</div>
 </div>
 
 <!-- CHAT -->
 <div id="chat-screen">
   <div id="chat-header">
-    <div class="h-avatar" id="friend-avatar">?</div>
+    <div class="h-av online" id="fr-av">?</div>
     <div class="h-info">
-      <div class="h-name" id="friend-name-header">Connecting...</div>
-      <div class="h-status" id="conn-status">connecting...</div>
+      <div class="h-name" id="fr-name">...</div>
+      <div class="h-st" id="fr-st">connecting...</div>
+    </div>
+    <div class="h-right">
+      <button class="h-icon" title="Clear chat" onclick="clearChat()">🗑️</button>
     </div>
   </div>
   <div id="messages"></div>
-  <div id="input-row">
-    <input type="text" id="msg-input" placeholder="Message likho..." onkeydown="if(event.key==='Enter')sendMessage()">
-    <button id="send-btn" onclick="sendMessage()">➤</button>
+  <div id="input-area">
+    <div id="emoji-picker"></div>
+    <div id="input-row">
+      <button class="in-icon" onclick="toggleEmoji()" title="Emoji">😊</button>
+      <input type="text" id="msg-input" placeholder="Message likho..." oninput="onTyping()" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="in-icon" id="mic-btn" title="Voice note" onclick="toggleVoice()">🎤</button>
+      <button id="send-btn" onclick="sendMsg()">➤</button>
+    </div>
   </div>
 </div>
 
 <script>
-let myName = '', myPhone = '', peer, conn, friendName = '';
+const EMOJIS = ['😀','😂','🥰','😍','🤩','😎','😭','😅','🤣','😇','🥳','😏','😒','🙄','😤','😡','🤬','😱','😨','🥺','😢','😔','🤔','🤫','🤭','😴','🤗','😋','😛','😜','🤪','🥴','🤤','😷','🤒','🤕','🤑','🤠','👻','💀','🤖','👽','😺','😸','😹','❤️','🧡','💛','💚','💙','💜','🖤','❤️‍🔥','💔','💕','💞','💓','💗','💖','💘','💝','🌹','🌺','🌸','🌼','🌻','🌷','🍕','🍔','🍟','🌮','🍜','🍱','🍣','🧁','🎂','🍰','☕','🧃','🥤','🍺','👍','👎','👏','🙌','🤝','✌️','🤞','🤟','🤘','👊','✊','🤛','🤜','💪','🦾','🙏','👋','🤚','✋','🖐','👌','🤌','🤏','☝️','🎉','🎊','🎈','🎁','🏆','🥇','⭐','🌟','💫','✨','🔥','💥','❓','❗','💯','✅','❌','⚠️','🚀','💻','📱','📞','📸','🎵','🎶','🎮','⚽','🏀','🏏'];
 
-function doLogin() {
-  const n = document.getElementById('user-name').value.trim();
-  if (!n) { alert('Naam zaroori hai!'); return; }
-  myName = n;
-  myPhone = document.getElementById('user-phone').value.trim();
-  document.getElementById('login-screen').style.display = 'none';
-  document.getElementById('wait-screen').style.display = 'block';
-  document.getElementById('display-name').textContent = myName;
+let myName='', peer, conn, friendName='', typingTimer, isTyping=false, recording=false, mediaRec, audioChunks=[];
+
+function doLogin(){
+  const n=document.getElementById('inp-name').value.trim();
+  if(!n){alert('Naam likho pehle!');return;}
+  myName=n;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('wait-screen').style.display='block';
+  document.getElementById('disp-name').textContent=myName;
+  buildEmojiPicker();
   initPeer();
 }
 
-function initPeer() {
-  const roomId = Math.random().toString(36).substr(2, 6).toUpperCase();
-  peer = new Peer(roomId, { debug: 0 });
-  peer.on('open', id => {
-    document.getElementById('my-room-id').textContent = id;
+function initPeer(){
+  const rid=Math.random().toString(36).substr(2,6).toUpperCase();
+  peer=new Peer(rid,{debug:0});
+  peer.on('open',id=>{
+    document.getElementById('my-rid').textContent=id;
+    document.getElementById('status-txt').textContent='⏳ Dost ka intezaar hai...';
   });
-  peer.on('connection', c => {
-    conn = c;
-    setupConn();
-  });
-  peer.on('error', e => {
-    document.getElementById('status-msg').textContent = '❌ Error: ' + e.type + ' — Page reload karo';
+  peer.on('connection',c=>{conn=c;setupConn();});
+  peer.on('error',e=>{
+    document.getElementById('status-txt').textContent='❌ Error: '+e.type+'. Page reload karo.';
   });
 }
 
-function copyRoom() {
-  const id = document.getElementById('my-room-id').textContent;
-  navigator.clipboard.writeText(id).then(() => alert('Room ID copy ho gaya: ' + id));
+function copyId(){
+  const id=document.getElementById('my-rid').textContent;
+  navigator.clipboard.writeText(id).then(()=>showNotif('✅ Room ID copy ho gaya: '+id));
 }
 
-function connectFriend() {
-  const fid = document.getElementById('friend-room-input').value.trim().toUpperCase();
-  if (fid.length < 4) { alert('Sahi Room ID daalo!'); return; }
-  document.getElementById('status-msg').textContent = '🔄 Connect ho raha hai...';
-  conn = peer.connect(fid, { reliable: true });
+function joinRoom(){
+  const fid=document.getElementById('join-input').value.trim().toUpperCase();
+  if(fid.length<4){alert('Sahi Room ID daalo!');return;}
+  document.getElementById('status-txt').textContent='🔄 Connect ho raha hai...';
+  conn=peer.connect(fid,{reliable:true});
   setupConn();
 }
 
-function setupConn() {
-  conn.on('open', () => {
-    conn.send(JSON.stringify({ type: 'handshake', name: myName, phone: myPhone }));
-    document.getElementById('status-msg').textContent = '✅ Connected!';
+function setupConn(){
+  conn.on('open',()=>{
+    conn.send(JSON.stringify({type:'hs',name:myName}));
   });
-  conn.on('data', data => {
-    const d = JSON.parse(data);
-    if (d.type === 'handshake') {
-      friendName = d.name;
-      openChatScreen();
-    } else if (d.type === 'msg') {
-      appendMsg(d.text, 'recv', d.name, d.time);
+  conn.on('data',raw=>{
+    const d=JSON.parse(raw);
+    if(d.type==='hs'){
+      friendName=d.name;
+      openChat();
+    } else if(d.type==='msg'){
+      removeTypingBubble();
+      appendMsg(d.text,false,d.time,d.isEmoji);
+      if(document.hidden)showNotif('💬 '+friendName+': '+d.text.substring(0,40));
+    } else if(d.type==='typing'){
+      showTyping();
+    } else if(d.type==='stop'){
+      removeTypingBubble();
+    } else if(d.type==='audio'){
+      playAudio(d.data);
     }
   });
-  conn.on('close', () => {
-    appendMsg(friendName + ' ne chat chhod di 😢', 'system', '', '');
-    document.getElementById('conn-status').textContent = 'disconnected';
-    document.getElementById('conn-status').style.color = '#ff6b6b';
+  conn.on('close',()=>{
+    appendSystem(friendName+' ne chat chhod di 😢');
+    document.getElementById('fr-st').textContent='offline';
+    document.getElementById('fr-st').style.color='#ff8080';
+    document.getElementById('fr-av').classList.remove('online');
   });
-  conn.on('error', e => {
-    document.getElementById('status-msg').textContent = '❌ Connection failed — ID check karo';
+  conn.on('error',()=>{
+    document.getElementById('status-txt').textContent='❌ Connection fail. ID check karo.';
   });
 }
 
-function openChatScreen() {
-  document.getElementById('wait-screen').style.display = 'none';
-  const cs = document.getElementById('chat-screen');
-  cs.style.display = 'flex';
-  document.getElementById('friend-name-header').textContent = friendName;
-  document.getElementById('friend-avatar').textContent = friendName.charAt(0).toUpperCase();
-  document.getElementById('conn-status').textContent = 'online ✅';
-  appendMsg(friendName + ' se connected ho gaye! 🎉', 'system', '', '');
+function openChat(){
+  document.getElementById('wait-screen').style.display='none';
+  const cs=document.getElementById('chat-screen');
+  cs.style.display='flex';
+  document.getElementById('fr-name').textContent=friendName;
+  document.getElementById('fr-av').textContent=friendName.charAt(0).toUpperCase();
+  document.getElementById('fr-st').textContent='online ✅';
+  appendSystem('🔒 End-to-end connected! '+friendName+' ke saath chat shuru 🎉');
   document.getElementById('msg-input').focus();
 }
 
-function sendMessage() {
-  if (!conn || !conn.open) { alert('Pehle connect karo!'); return; }
-  const inp = document.getElementById('msg-input');
-  const txt = inp.value.trim();
-  if (!txt) return;
-  const now = new Date();
-  const t = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
-  conn.send(JSON.stringify({ type: 'msg', text: txt, name: myName, time: t }));
-  appendMsg(txt, 'sent', myName, t);
-  inp.value = '';
+function sendMsg(){
+  if(!conn||!conn.open){showNotif('❌ Connected nahi ho abhi!');return;}
+  const inp=document.getElementById('msg-input');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const t=getTime();
+  const isEmoji=isOnlyEmoji(txt);
+  conn.send(JSON.stringify({type:'msg',text:txt,time:t,isEmoji}));
+  conn.send(JSON.stringify({type:'stop'}));
+  appendMsg(txt,true,t,isEmoji);
+  inp.value='';
+  isTyping=false;
 }
 
-function appendMsg(text, type, name, time) {
-  const box = document.getElementById('messages');
-  const div = document.createElement('div');
-  div.className = 'msg ' + type;
-  if (type === 'system') {
-    div.textContent = text;
-  } else {
-    div.innerHTML = `<div>${text}</div><div class="time">${time}</div>`;
+function onTyping(){
+  if(!conn||!conn.open)return;
+  if(!isTyping){isTyping=true;conn.send(JSON.stringify({type:'typing'}));}
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>{isTyping=false;if(conn&&conn.open)conn.send(JSON.stringify({type:'stop'}));},2000);
+}
+
+function appendMsg(text,sent,time,bigEmoji){
+  const box=document.getElementById('messages');
+  const d=document.createElement('div');
+  d.className='msg '+(sent?'sent':'recv');
+  const style=bigEmoji?'font-size:36px;background:transparent;padding:4px 8px;box-shadow:none':'';
+  d.innerHTML=`<div class="bubble" style="${style}">${escHtml(text)}</div>
+    <div class="msg-meta">
+      <span class="msg-time">${time}</span>
+      ${sent?'<span class="ticks">✓✓</span>':''}
+    </div>`;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+}
+
+function appendSystem(txt){
+  const box=document.getElementById('messages');
+  const d=document.createElement('div');
+  d.className='msg system';
+  d.textContent=txt;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+}
+
+let typBubble=null;
+function showTyping(){
+  if(typBubble)return;
+  const box=document.getElementById('messages');
+  typBubble=document.createElement('div');
+  typBubble.className='msg typing-bubble';
+  typBubble.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+  box.appendChild(typBubble);
+  box.scrollTop=box.scrollHeight;
+}
+function removeTypingBubble(){
+  if(typBubble){typBubble.remove();typBubble=null;}
+}
+
+function buildEmojiPicker(){
+  const p=document.getElementById('emoji-picker');
+  EMOJIS.forEach(e=>{
+    const s=document.createElement('span');
+    s.textContent=e;
+    s.onclick=()=>insertEmoji(e);
+    p.appendChild(s);
+  });
+}
+
+function toggleEmoji(){
+  const p=document.getElementById('emoji-picker');
+  const showing=p.style.display==='flex';
+  p.style.display=showing?'none':'flex';
+}
+
+function insertEmoji(e){
+  const inp=document.getElementById('msg-input');
+  inp.value+=e;
+  inp.focus();
+}
+
+function isOnlyEmoji(str){
+  return /^(\p{Emoji_Presentation}|\p{Extended_Pictographic}|\s)+$/u.test(str)&&str.trim().length<=8;
+}
+
+function clearChat(){
+  if(confirm('Chat clear karein?')){
+    document.getElementById('messages').innerHTML='';
+    appendSystem('🧹 Chat clear ho gaya');
   }
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
+}
+
+async function toggleVoice(){
+  if(!recording){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRec=new MediaRecorder(stream);
+      audioChunks=[];
+      mediaRec.ondataavailable=e=>audioChunks.push(e.data);
+      mediaRec.onstop=()=>{
+        const blob=new Blob(audioChunks,{type:'audio/webm'});
+        const reader=new FileReader();
+        reader.onload=()=>{
+          if(conn&&conn.open){
+            conn.send(JSON.stringify({type:'audio',data:reader.result}));
+            appendAudioMsg(reader.result,true);
+          }
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRec.start();
+      recording=true;
+      document.getElementById('mic-btn').textContent='⏹️';
+      document.getElementById('mic-btn').title='Stop & Send';
+      showNotif('🎤 Recording... stop karne ke liye dobara click karo');
+    } catch(e){showNotif('❌ Microphone access nahi mila');}
+  } else {
+    mediaRec.stop();
+    recording=false;
+    document.getElementById('mic-btn').textContent='🎤';
+    document.getElementById('mic-btn').title='Voice note';
+  }
+}
+
+function playAudio(dataUrl){
+  const box=document.getElementById('messages');
+  appendAudioMsg(dataUrl,false);
+}
+
+function appendAudioMsg(src,sent){
+  const box=document.getElementById('messages');
+  const d=document.createElement('div');
+  d.className='msg '+(sent?'sent':'recv');
+  const t=getTime();
+  d.innerHTML=`<div class="bubble" style="padding:8px 10px">
+    <audio controls src="${src}" style="width:200px;height:36px;outline:none"></audio>
+  </div>
+  <div class="msg-meta"><span class="msg-time">${t}</span>${sent?'<span class="ticks">✓✓</span>':''}</div>`;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+}
+
+function showNotif(msg){
+  const n=document.createElement('div');
+  n.className='notif';
+  n.textContent=msg;
+  document.body.appendChild(n);
+  setTimeout(()=>n.remove(),3000);
+}
+
+function getTime(){
+  const n=new Date();
+  return n.getHours()+':'+String(n.getMinutes()).padStart(2,'0');
+}
+
+function escHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 </script>
 </body>
