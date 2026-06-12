@@ -18,7 +18,7 @@ body{background:linear-gradient(135deg,#075E54 0%,#128C7E 100%);min-height:100vh
 .input-group span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
 .input-group input{width:100%;padding:13px 16px 13px 44px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:15px;color:#222;outline:none;transition:border .2s}
 .input-group input:focus{border-color:#25D366}
-.login-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;letter-spacing:.5px;margin-top:4px}
+.login-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer}
 .login-btn:hover{opacity:.92}
 
 /* WAIT */
@@ -29,66 +29,93 @@ body{background:linear-gradient(135deg,#075E54 0%,#128C7E 100%);min-height:100vh
 .room-card .label{font-size:12px;color:#666;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
 .room-id-big{font-size:34px;font-weight:800;color:#075E54;letter-spacing:6px;display:block;margin-bottom:10px}
 .copy-btn{background:#25D366;color:#fff;border:none;padding:8px 22px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer}
-.copy-btn:hover{background:#1ebe5d}
 .or-divider{color:#ccc;font-size:13px;margin:16px 0;display:flex;align-items:center;gap:10px}
 .or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:#eee}
 #join-input{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:18px;font-weight:700;color:#075E54;text-align:center;letter-spacing:4px;text-transform:uppercase;outline:none;margin-bottom:12px;transition:border .2s}
 #join-input:focus{border-color:#128C7E}
 #join-btn{width:100%;padding:13px;border-radius:12px;background:#075E54;color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer}
-#join-btn:hover{background:#054d43}
 #status-txt{font-size:13px;color:#999;margin-top:14px;min-height:20px}
 .pulse{animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
 /* CHAT */
-#chat-screen{display:none;flex-direction:column;width:430px;height:650px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+#chat-screen{display:none;flex-direction:column;width:430px;height:680px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
 #chat-header{background:linear-gradient(135deg,#075E54,#128C7E);padding:14px 18px;display:flex;align-items:center;gap:12px}
-.h-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0}
-.h-av.online{box-shadow:0 0 0 3px #25D366}
+.h-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0;box-shadow:0 0 0 3px #25D366}
 .h-info .h-name{font-size:16px;font-weight:700;color:#fff}
 .h-info .h-st{font-size:12px;color:rgba(255,255,255,0.75)}
 .h-right{margin-left:auto;display:flex;gap:6px}
-.h-icon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.h-icon{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.h-icon:hover{background:rgba(255,255,255,0.28)}
 
-#messages{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:5px;background:#ECE5DD}
+#messages{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:5px;background:#ECE5DD;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C%2Fg%3E%3C/svg%3E")}
 #messages::-webkit-scrollbar{width:4px}
 #messages::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
 .msg{max-width:75%;display:flex;flex-direction:column}
 .msg.sent{align-self:flex-end;align-items:flex-end}
 .msg.recv{align-self:flex-start;align-items:flex-start}
-.bubble{padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.55;word-break:break-word;position:relative}
+.bubble{padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.55;word-break:break-word}
 .msg.sent .bubble{background:#DCF8C6;color:#111;border-bottom-right-radius:3px}
 .msg.recv .bubble{background:#fff;color:#111;border-bottom-left-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
 .msg-meta{display:flex;align-items:center;gap:4px;margin-top:2px;padding:0 3px}
 .msg-time{font-size:11px;color:#999}
 .ticks{font-size:13px;color:#53bdeb}
-.msg.system{align-self:center;background:rgba(0,0,0,0.07);color:#555;font-size:12px;padding:4px 16px;border-radius:20px;max-width:90%}
-.typing-bubble{align-self:flex-start}
-.typing-dots{display:flex;gap:4px;padding:10px 14px;background:#fff;border-radius:14px;border-bottom-left-radius:3px}
+.msg.system{align-self:center;background:rgba(0,0,0,0.07);color:#555;font-size:12px;padding:4px 16px;border-radius:20px;max-width:90%;text-align:center}
+.typing-dots{display:flex;gap:4px;padding:10px 14px;background:#fff;border-radius:14px;border-bottom-left-radius:3px;align-self:flex-start}
 .typing-dots span{width:8px;height:8px;border-radius:50%;background:#bbb;animation:bounce .9s infinite}
 .typing-dots span:nth-child(2){animation-delay:.2s}
 .typing-dots span:nth-child(3){animation-delay:.4s}
 @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
 
-/* INPUT AREA */
+/* INPUT */
 #input-area{background:#f0f0f0;border-top:1px solid #ddd}
-#emoji-picker{display:none;background:#fff;border-top:1px solid #eee;padding:10px 12px;flex-wrap:wrap;gap:6px;max-height:160px;overflow-y:auto}
-#emoji-picker span{font-size:22px;cursor:pointer;padding:4px;border-radius:6px;transition:background .15s;user-select:none}
+#emoji-picker{display:none;background:#fff;border-top:1px solid #eee;padding:10px 12px;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto}
+#emoji-picker span{font-size:22px;cursor:pointer;padding:3px;border-radius:6px}
 #emoji-picker span:hover{background:#f0f0f0}
 #input-row{display:flex;align-items:center;gap:8px;padding:10px 12px}
 .in-icon{width:38px;height:38px;border-radius:50%;background:none;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#555;transition:background .15s;flex-shrink:0}
-.in-icon:hover{background:#e0e0e0;border-radius:50%}
+.in-icon:hover{background:#e0e0e0}
 #msg-input{flex:1;padding:10px 16px;border-radius:24px;border:none;background:#fff;font-size:14px;color:#222;outline:none;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
-#send-btn{width:42px;height:42px;border-radius:50%;background:#25D366;border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .1s,background .15s}
-#send-btn:hover{background:#1ebe5d}
+#send-btn{width:42px;height:42px;border-radius:50%;background:#25D366;border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 #send-btn:active{transform:scale(0.9)}
 
-/* NOTIFICATION */
+/* INCOMING CALL */
+#incoming-call{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.75);z-index:100;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+#incoming-call .ic-av{width:90px;height:90px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;font-weight:800;animation:ring 1s infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}50%{box-shadow:0 0 0 20px rgba(37,211,102,0)}}
+#incoming-call h3{color:#fff;font-size:22px;font-weight:700}
+#incoming-call p{color:rgba(255,255,255,0.7);font-size:15px}
+.call-btns{display:flex;gap:24px;margin-top:8px}
+.call-ans{width:64px;height:64px;border-radius:50%;background:#25D366;border:none;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.call-dec{width:64px;height:64px;border-radius:50%;background:#f44336;border:none;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* CALL SCREEN */
+#call-screen{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#1a1a2e;z-index:200;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px 50px}
+#remote-video{width:100%;max-width:400px;border-radius:16px;background:#000;min-height:280px;object-fit:cover}
+#local-video{position:absolute;top:20px;right:20px;width:110px;height:150px;border-radius:12px;background:#000;object-fit:cover;border:2px solid #25D366;z-index:210}
+.call-info{text-align:center}
+.call-info h3{color:#fff;font-size:22px;font-weight:700;margin-bottom:4px}
+.call-info p{color:rgba(255,255,255,0.6);font-size:15px}
+#call-timer{color:#25D366;font-size:18px;font-weight:600;margin-top:8px;font-family:monospace}
+.call-controls{display:flex;gap:20px;align-items:center}
+.ctrl-btn{width:58px;height:58px;border-radius:50%;border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.ctrl-btn:active{transform:scale(0.9)}
+.ctrl-mute{background:rgba(255,255,255,0.15);color:#fff}
+.ctrl-mute.active{background:#fff;color:#333}
+.ctrl-video{background:rgba(255,255,255,0.15);color:#fff}
+.ctrl-video.active{background:#fff;color:#333}
+.ctrl-end{background:#f44336;color:#fff;width:66px;height:66px;font-size:24px}
+.ctrl-speaker{background:rgba(255,255,255,0.15);color:#fff}
+
+/* AUDIO ONLY CALL */
+#audio-only-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#075E54,#1a1a2e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
+#audio-only-bg .big-av{width:100px;height:100px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;font-weight:800}
+#audio-only-bg h3{color:#fff;font-size:22px;font-weight:700}
+#audio-only-bg p{color:rgba(255,255,255,0.6);font-size:14px}
+
+/* NOTIF */
 .notif{position:fixed;top:16px;right:16px;background:#075E54;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);z-index:999;animation:slideIn .3s ease;pointer-events:none}
 @keyframes slideIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
-
-/* DARK BG WALLPAPER PATTERN */
-#messages{background-color:#ECE5DD;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -97,7 +124,7 @@ body{background:linear-gradient(135deg,#075E54 0%,#128C7E 100%);min-height:100vh
 <div id="login-screen">
   <div class="app-logo">💬</div>
   <h1>ChatApp</h1>
-  <p>Real-time chat — koi account nahi chahiye</p>
+  <p>Real-time chat + voice + video call</p>
   <div class="input-group">
     <span>👤</span>
     <input type="text" id="inp-name" placeholder="Apna naam likho" maxlength="20">
@@ -127,12 +154,14 @@ body{background:linear-gradient(135deg,#075E54 0%,#128C7E 100%);min-height:100vh
 <!-- CHAT -->
 <div id="chat-screen">
   <div id="chat-header">
-    <div class="h-av online" id="fr-av">?</div>
+    <div class="h-av" id="fr-av">?</div>
     <div class="h-info">
       <div class="h-name" id="fr-name">...</div>
       <div class="h-st" id="fr-st">connecting...</div>
     </div>
     <div class="h-right">
+      <button class="h-icon" title="Voice Call" onclick="startCall(false)">📞</button>
+      <button class="h-icon" title="Video Call" onclick="startCall(true)">📹</button>
       <button class="h-icon" title="Clear chat" onclick="clearChat()">🗑️</button>
     </div>
   </div>
@@ -140,22 +169,60 @@ body{background:linear-gradient(135deg,#075E54 0%,#128C7E 100%);min-height:100vh
   <div id="input-area">
     <div id="emoji-picker"></div>
     <div id="input-row">
-      <button class="in-icon" onclick="toggleEmoji()" title="Emoji">😊</button>
+      <button class="in-icon" onclick="toggleEmoji()">😊</button>
       <input type="text" id="msg-input" placeholder="Message likho..." oninput="onTyping()" onkeydown="if(event.key==='Enter')sendMsg()">
-      <button class="in-icon" id="mic-btn" title="Voice note" onclick="toggleVoice()">🎤</button>
+      <button class="in-icon" id="mic-btn" onclick="toggleVoice()">🎤</button>
       <button id="send-btn" onclick="sendMsg()">➤</button>
     </div>
   </div>
 </div>
 
-<script>
-const EMOJIS = ['😀','😂','🥰','😍','🤩','😎','😭','😅','🤣','😇','🥳','😏','😒','🙄','😤','😡','🤬','😱','😨','🥺','😢','😔','🤔','🤫','🤭','😴','🤗','😋','😛','😜','🤪','🥴','🤤','😷','🤒','🤕','🤑','🤠','👻','💀','🤖','👽','😺','😸','😹','❤️','🧡','💛','💚','💙','💜','🖤','❤️‍🔥','💔','💕','💞','💓','💗','💖','💘','💝','🌹','🌺','🌸','🌼','🌻','🌷','🍕','🍔','🍟','🌮','🍜','🍱','🍣','🧁','🎂','🍰','☕','🧃','🥤','🍺','👍','👎','👏','🙌','🤝','✌️','🤞','🤟','🤘','👊','✊','🤛','🤜','💪','🦾','🙏','👋','🤚','✋','🖐','👌','🤌','🤏','☝️','🎉','🎊','🎈','🎁','🏆','🥇','⭐','🌟','💫','✨','🔥','💥','❓','❗','💯','✅','❌','⚠️','🚀','💻','📱','📞','📸','🎵','🎶','🎮','⚽','🏀','🏏'];
+<!-- INCOMING CALL -->
+<div id="incoming-call">
+  <div class="ic-av" id="ic-av">?</div>
+  <h3 id="ic-name">Incoming Call</h3>
+  <p id="ic-type">Voice Call</p>
+  <div class="call-btns">
+    <button class="call-dec" onclick="declineCall()">📵</button>
+    <button class="call-ans" onclick="answerCall()">📞</button>
+  </div>
+</div>
 
-let myName='', peer, conn, friendName='', typingTimer, isTyping=false, recording=false, mediaRec, audioChunks=[];
+<!-- CALL SCREEN -->
+<div id="call-screen">
+  <div id="audio-only-bg" style="display:none">
+    <div class="big-av" id="ao-av">?</div>
+    <h3 id="ao-name">...</h3>
+    <p>Voice Call</p>
+  </div>
+  <video id="remote-video" autoplay playsinline style="display:none"></video>
+  <video id="local-video" autoplay playsinline muted style="display:none"></video>
+  <div class="call-info">
+    <h3 id="cs-name">...</h3>
+    <p id="cs-type">Connecting...</p>
+    <div id="call-timer">00:00</div>
+  </div>
+  <div class="call-controls">
+    <button class="ctrl-btn ctrl-mute" id="mute-btn" onclick="toggleMute()" title="Mute">🎤</button>
+    <button class="ctrl-btn ctrl-video" id="vid-btn" onclick="toggleCam()" title="Camera">📹</button>
+    <button class="ctrl-btn ctrl-end" onclick="endCall()" title="End Call">📵</button>
+    <button class="ctrl-btn ctrl-speaker" onclick="toggleSpeaker()" title="Speaker">🔊</button>
+  </div>
+</div>
+
+<script>
+const EMOJIS=['😀','😂','🥰','😍','🤩','😎','😭','😅','🤣','😇','🥳','😏','😒','🙄','😤','😡','🤬','😱','😨','🥺','😢','😔','🤔','🤫','🤭','😴','🤗','😋','😛','😜','🤪','🥴','🤤','😷','🤒','🤑','🤠','👻','💀','🤖','👽','❤️','🧡','💛','💚','💙','💜','🖤','❤️‍🔥','💔','💕','💞','💓','💗','💖','💘','💝','🌹','🌺','🌸','🌼','🌻','🌷','🍕','🍔','🍟','🌮','🍜','🍱','🍣','🧁','🎂','🍰','☕','🧃','🥤','👍','👎','👏','🙌','🤝','✌️','🤞','🤟','🤘','👊','✊','💪','🙏','👋','✋','👌','☝️','🎉','🎊','🎈','🎁','🏆','🥇','⭐','🌟','💫','✨','🔥','💥','❓','❗','💯','✅','❌','⚠️','🚀','💻','📱','📞','📸','🎵','🎶','🎮','⚽','🏀','🏏'];
+
+let myName='',peer,conn,friendName='',friendPeerId='';
+let typingTimer,isTyping=false;
+let currentCall=null,localStream=null,callTimer=null,callSeconds=0;
+let isMuted=false,isCamOff=false,isVideo=false;
+let recording=false,mediaRec=null,audioChunks=[];
+let pendingCall=null;
 
 function doLogin(){
   const n=document.getElementById('inp-name').value.trim();
-  if(!n){alert('Naam likho pehle!');return;}
+  if(!n){alert('Naam likho!');return;}
   myName=n;
   document.getElementById('login-screen').style.display='none';
   document.getElementById('wait-screen').style.display='block';
@@ -167,14 +234,18 @@ function doLogin(){
 function initPeer(){
   const rid=Math.random().toString(36).substr(2,6).toUpperCase();
   peer=new Peer(rid,{debug:0});
-  peer.on('open',id=>{
-    document.getElementById('my-rid').textContent=id;
-    document.getElementById('status-txt').textContent='⏳ Dost ka intezaar hai...';
-  });
+  peer.on('open',id=>{document.getElementById('my-rid').textContent=id;});
   peer.on('connection',c=>{conn=c;setupConn();});
-  peer.on('error',e=>{
-    document.getElementById('status-txt').textContent='❌ Error: '+e.type+'. Page reload karo.';
+  peer.on('call',incoming=>{
+    pendingCall=incoming;
+    const vt=incoming.metadata&&incoming.metadata.video;
+    document.getElementById('ic-av').textContent=friendName?friendName.charAt(0).toUpperCase():'?';
+    document.getElementById('ic-name').textContent=friendName||'Dost';
+    document.getElementById('ic-type').textContent=vt?'📹 Video Call aaya hai':'📞 Voice Call aaya hai';
+    document.getElementById('incoming-call').style.display='flex';
+    isVideo=!!vt;
   });
+  peer.on('error',e=>{document.getElementById('status-txt').textContent='❌ Error: '+e.type;});
 }
 
 function copyId(){
@@ -185,41 +256,23 @@ function copyId(){
 function joinRoom(){
   const fid=document.getElementById('join-input').value.trim().toUpperCase();
   if(fid.length<4){alert('Sahi Room ID daalo!');return;}
+  friendPeerId=fid;
   document.getElementById('status-txt').textContent='🔄 Connect ho raha hai...';
   conn=peer.connect(fid,{reliable:true});
   setupConn();
 }
 
 function setupConn(){
-  conn.on('open',()=>{
-    conn.send(JSON.stringify({type:'hs',name:myName}));
-  });
+  conn.on('open',()=>{conn.send(JSON.stringify({type:'hs',name:myName}));});
   conn.on('data',raw=>{
     const d=JSON.parse(raw);
-    if(d.type==='hs'){
-      friendName=d.name;
-      openChat();
-    } else if(d.type==='msg'){
-      removeTypingBubble();
-      appendMsg(d.text,false,d.time,d.isEmoji);
-      if(document.hidden)showNotif('💬 '+friendName+': '+d.text.substring(0,40));
-    } else if(d.type==='typing'){
-      showTyping();
-    } else if(d.type==='stop'){
-      removeTypingBubble();
-    } else if(d.type==='audio'){
-      playAudio(d.data);
-    }
+    if(d.type==='hs'){friendName=d.name;friendPeerId=conn.peer;openChat();}
+    else if(d.type==='msg'){removeTyping();appendMsg(d.text,false,d.time,isOnlyEmoji(d.text));if(document.hidden)showNotif('💬 '+friendName+': '+d.text.substring(0,40));}
+    else if(d.type==='typing'){showTyping();}
+    else if(d.type==='stop'){removeTyping();}
+    else if(d.type==='audio'){appendAudioMsg(d.data,false);}
   });
-  conn.on('close',()=>{
-    appendSystem(friendName+' ne chat chhod di 😢');
-    document.getElementById('fr-st').textContent='offline';
-    document.getElementById('fr-st').style.color='#ff8080';
-    document.getElementById('fr-av').classList.remove('online');
-  });
-  conn.on('error',()=>{
-    document.getElementById('status-txt').textContent='❌ Connection fail. ID check karo.';
-  });
+  conn.on('close',()=>{appendSystem(friendName+' ne chat chhod di 😢');document.getElementById('fr-st').textContent='offline';});
 }
 
 function openChat(){
@@ -229,22 +282,19 @@ function openChat(){
   document.getElementById('fr-name').textContent=friendName;
   document.getElementById('fr-av').textContent=friendName.charAt(0).toUpperCase();
   document.getElementById('fr-st').textContent='online ✅';
-  appendSystem('🔒 End-to-end connected! '+friendName+' ke saath chat shuru 🎉');
+  appendSystem('🔒 Connected! '+friendName+' ke saath chat shuru 🎉');
   document.getElementById('msg-input').focus();
 }
 
 function sendMsg(){
-  if(!conn||!conn.open){showNotif('❌ Connected nahi ho abhi!');return;}
+  if(!conn||!conn.open){showNotif('❌ Connected nahi ho!');return;}
   const inp=document.getElementById('msg-input');
-  const txt=inp.value.trim();
-  if(!txt)return;
+  const txt=inp.value.trim();if(!txt)return;
   const t=getTime();
-  const isEmoji=isOnlyEmoji(txt);
-  conn.send(JSON.stringify({type:'msg',text:txt,time:t,isEmoji}));
+  conn.send(JSON.stringify({type:'msg',text:txt,time:t}));
   conn.send(JSON.stringify({type:'stop'}));
-  appendMsg(txt,true,t,isEmoji);
-  inp.value='';
-  isTyping=false;
+  appendMsg(txt,true,t,isOnlyEmoji(txt));
+  inp.value='';isTyping=false;
 }
 
 function onTyping(){
@@ -254,143 +304,209 @@ function onTyping(){
   typingTimer=setTimeout(()=>{isTyping=false;if(conn&&conn.open)conn.send(JSON.stringify({type:'stop'}));},2000);
 }
 
-function appendMsg(text,sent,time,bigEmoji){
-  const box=document.getElementById('messages');
-  const d=document.createElement('div');
-  d.className='msg '+(sent?'sent':'recv');
-  const style=bigEmoji?'font-size:36px;background:transparent;padding:4px 8px;box-shadow:none':'';
-  d.innerHTML=`<div class="bubble" style="${style}">${escHtml(text)}</div>
-    <div class="msg-meta">
-      <span class="msg-time">${time}</span>
-      ${sent?'<span class="ticks">✓✓</span>':''}
-    </div>`;
-  box.appendChild(d);
-  box.scrollTop=box.scrollHeight;
-}
-
-function appendSystem(txt){
-  const box=document.getElementById('messages');
-  const d=document.createElement('div');
-  d.className='msg system';
-  d.textContent=txt;
-  box.appendChild(d);
-  box.scrollTop=box.scrollHeight;
-}
-
 let typBubble=null;
 function showTyping(){
   if(typBubble)return;
   const box=document.getElementById('messages');
   typBubble=document.createElement('div');
-  typBubble.className='msg typing-bubble';
-  typBubble.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
-  box.appendChild(typBubble);
-  box.scrollTop=box.scrollHeight;
+  typBubble.className='typing-dots';
+  typBubble.innerHTML='<span></span><span></span><span></span>';
+  box.appendChild(typBubble);box.scrollTop=box.scrollHeight;
 }
-function removeTypingBubble(){
-  if(typBubble){typBubble.remove();typBubble=null;}
-}
+function removeTyping(){if(typBubble){typBubble.remove();typBubble=null;}}
 
-function buildEmojiPicker(){
-  const p=document.getElementById('emoji-picker');
-  EMOJIS.forEach(e=>{
-    const s=document.createElement('span');
-    s.textContent=e;
-    s.onclick=()=>insertEmoji(e);
-    p.appendChild(s);
-  });
-}
-
-function toggleEmoji(){
-  const p=document.getElementById('emoji-picker');
-  const showing=p.style.display==='flex';
-  p.style.display=showing?'none':'flex';
-}
-
-function insertEmoji(e){
-  const inp=document.getElementById('msg-input');
-  inp.value+=e;
-  inp.focus();
-}
-
-function isOnlyEmoji(str){
-  return /^(\p{Emoji_Presentation}|\p{Extended_Pictographic}|\s)+$/u.test(str)&&str.trim().length<=8;
-}
-
-function clearChat(){
-  if(confirm('Chat clear karein?')){
-    document.getElementById('messages').innerHTML='';
-    appendSystem('🧹 Chat clear ho gaya');
-  }
-}
-
-async function toggleVoice(){
-  if(!recording){
-    try{
-      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      mediaRec=new MediaRecorder(stream);
-      audioChunks=[];
-      mediaRec.ondataavailable=e=>audioChunks.push(e.data);
-      mediaRec.onstop=()=>{
-        const blob=new Blob(audioChunks,{type:'audio/webm'});
-        const reader=new FileReader();
-        reader.onload=()=>{
-          if(conn&&conn.open){
-            conn.send(JSON.stringify({type:'audio',data:reader.result}));
-            appendAudioMsg(reader.result,true);
-          }
-        };
-        reader.readAsDataURL(blob);
-        stream.getTracks().forEach(t=>t.stop());
-      };
-      mediaRec.start();
-      recording=true;
-      document.getElementById('mic-btn').textContent='⏹️';
-      document.getElementById('mic-btn').title='Stop & Send';
-      showNotif('🎤 Recording... stop karne ke liye dobara click karo');
-    } catch(e){showNotif('❌ Microphone access nahi mila');}
-  } else {
-    mediaRec.stop();
-    recording=false;
-    document.getElementById('mic-btn').textContent='🎤';
-    document.getElementById('mic-btn').title='Voice note';
-  }
-}
-
-function playAudio(dataUrl){
+function appendMsg(text,sent,time,bigEmoji){
   const box=document.getElementById('messages');
-  appendAudioMsg(dataUrl,false);
+  const d=document.createElement('div');
+  d.className='msg '+(sent?'sent':'recv');
+  const st=bigEmoji?'font-size:36px;background:transparent;box-shadow:none;padding:4px 8px':'';
+  d.innerHTML=`<div class="bubble" style="${st}">${escHtml(text)}</div>
+    <div class="msg-meta"><span class="msg-time">${time}</span>${sent?'<span class="ticks">✓✓</span>':''}</div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+
+function appendSystem(txt){
+  const box=document.getElementById('messages');
+  const d=document.createElement('div');
+  d.className='msg system';d.textContent=txt;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
 }
 
 function appendAudioMsg(src,sent){
   const box=document.getElementById('messages');
   const d=document.createElement('div');
   d.className='msg '+(sent?'sent':'recv');
-  const t=getTime();
-  d.innerHTML=`<div class="bubble" style="padding:8px 10px">
-    <audio controls src="${src}" style="width:200px;height:36px;outline:none"></audio>
-  </div>
-  <div class="msg-meta"><span class="msg-time">${t}</span>${sent?'<span class="ticks">✓✓</span>':''}</div>`;
-  box.appendChild(d);
-  box.scrollTop=box.scrollHeight;
+  d.innerHTML=`<div class="bubble" style="padding:8px 10px"><audio controls src="${src}" style="width:200px;height:36px"></audio></div>
+    <div class="msg-meta"><span class="msg-time">${getTime()}</span>${sent?'<span class="ticks">✓✓</span>':''}</div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
 }
+
+/* VOICE / VIDEO CALL */
+async function startCall(withVideo){
+  if(!conn||!conn.open){showNotif('❌ Pehle connect karo!');return;}
+  isVideo=withVideo;
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:withVideo});
+    currentCall=peer.call(friendPeerId,localStream,{metadata:{video:withVideo}});
+    showCallScreen(withVideo,false);
+    currentCall.on('stream',remoteStream=>{
+      showCallScreen(withVideo,true);
+      if(withVideo){
+        document.getElementById('remote-video').srcObject=remoteStream;
+        document.getElementById('local-video').srcObject=localStream;
+      } else {
+        const audio=document.createElement('audio');
+        audio.srcObject=remoteStream;audio.autoplay=true;
+        document.body.appendChild(audio);
+      }
+      startCallTimer();
+    });
+    currentCall.on('close',()=>endCall());
+    appendSystem(withVideo?'📹 Video call shuru hua...':'📞 Voice call shuru hua...');
+  }catch(e){showNotif('❌ Camera/Mic access nahi mila: '+e.message);}
+}
+
+async function answerCall(){
+  document.getElementById('incoming-call').style.display='none';
+  if(!pendingCall)return;
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:isVideo});
+    pendingCall.answer(localStream);
+    currentCall=pendingCall;
+    showCallScreen(isVideo,false);
+    currentCall.on('stream',remoteStream=>{
+      showCallScreen(isVideo,true);
+      if(isVideo){
+        document.getElementById('remote-video').srcObject=remoteStream;
+        document.getElementById('local-video').srcObject=localStream;
+      } else {
+        const audio=document.createElement('audio');
+        audio.srcObject=remoteStream;audio.autoplay=true;
+        document.body.appendChild(audio);
+      }
+      startCallTimer();
+    });
+    currentCall.on('close',()=>endCall());
+  }catch(e){showNotif('❌ Camera/Mic access nahi mila');}
+}
+
+function declineCall(){
+  document.getElementById('incoming-call').style.display='none';
+  if(pendingCall)pendingCall.close();
+  pendingCall=null;
+  showNotif('📵 Call decline kiya');
+}
+
+function showCallScreen(video,connected){
+  const cs=document.getElementById('call-screen');
+  cs.style.display='flex';
+  document.getElementById('cs-name').textContent=friendName;
+  document.getElementById('cs-type').textContent=connected?(video?'📹 Video Call':'📞 Voice Call'):'⏳ Ring ho raha hai...';
+  document.getElementById('ao-av').textContent=friendName.charAt(0).toUpperCase();
+  document.getElementById('ao-name').textContent=friendName;
+  if(video){
+    document.getElementById('audio-only-bg').style.display='none';
+    document.getElementById('remote-video').style.display='block';
+    document.getElementById('local-video').style.display='block';
+    document.getElementById('vid-btn').style.display='flex';
+  } else {
+    document.getElementById('audio-only-bg').style.display='flex';
+    document.getElementById('remote-video').style.display='none';
+    document.getElementById('local-video').style.display='none';
+    document.getElementById('vid-btn').style.display='none';
+  }
+}
+
+function endCall(){
+  if(currentCall){currentCall.close();currentCall=null;}
+  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}
+  clearInterval(callTimer);callTimer=null;callSeconds=0;
+  document.getElementById('call-timer').textContent='00:00';
+  document.getElementById('call-screen').style.display='none';
+  isMuted=false;isCamOff=false;
+  document.getElementById('mute-btn').classList.remove('active');
+  document.getElementById('mute-btn').textContent='🎤';
+  appendSystem('📵 Call khatam hua');
+}
+
+function startCallTimer(){
+  document.getElementById('cs-type').textContent=isVideo?'📹 Video Call':'📞 Voice Call';
+  callTimer=setInterval(()=>{
+    callSeconds++;
+    const m=String(Math.floor(callSeconds/60)).padStart(2,'0');
+    const s=String(callSeconds%60).padStart(2,'0');
+    document.getElementById('call-timer').textContent=m+':'+s;
+  },1000);
+}
+
+function toggleMute(){
+  if(!localStream)return;
+  isMuted=!isMuted;
+  localStream.getAudioTracks().forEach(t=>t.enabled=!isMuted);
+  const btn=document.getElementById('mute-btn');
+  btn.textContent=isMuted?'🔇':'🎤';
+  btn.classList.toggle('active',isMuted);
+  showNotif(isMuted?'🔇 Mute on':'🎤 Mute off');
+}
+
+function toggleCam(){
+  if(!localStream)return;
+  isCamOff=!isCamOff;
+  localStream.getVideoTracks().forEach(t=>t.enabled=!isCamOff);
+  const btn=document.getElementById('vid-btn');
+  btn.textContent=isCamOff?'📷':'📹';
+  btn.classList.toggle('active',isCamOff);
+  showNotif(isCamOff?'📷 Camera off':'📹 Camera on');
+}
+
+function toggleSpeaker(){showNotif('🔊 Speaker toggle — browser pe depend karta hai');}
+
+/* VOICE NOTE */
+async function toggleVoice(){
+  if(!recording){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRec=new MediaRecorder(stream);audioChunks=[];
+      mediaRec.ondataavailable=e=>audioChunks.push(e.data);
+      mediaRec.onstop=()=>{
+        const blob=new Blob(audioChunks,{type:'audio/webm'});
+        const reader=new FileReader();
+        reader.onload=()=>{
+          if(conn&&conn.open){conn.send(JSON.stringify({type:'audio',data:reader.result}));appendAudioMsg(reader.result,true);}
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRec.start();recording=true;
+      document.getElementById('mic-btn').textContent='⏹️';
+      showNotif('🎤 Recording... dobara click karo bhejne ke liye');
+    }catch(e){showNotif('❌ Mic access nahi mila');}
+  } else {
+    mediaRec.stop();recording=false;
+    document.getElementById('mic-btn').textContent='🎤';
+  }
+}
+
+/* EMOJI */
+function buildEmojiPicker(){
+  const p=document.getElementById('emoji-picker');
+  EMOJIS.forEach(e=>{const s=document.createElement('span');s.textContent=e;s.onclick=()=>{document.getElementById('msg-input').value+=e;document.getElementById('msg-input').focus();};p.appendChild(s);});
+}
+function toggleEmoji(){
+  const p=document.getElementById('emoji-picker');
+  p.style.display=p.style.display==='flex'?'none':'flex';
+}
+
+function clearChat(){if(confirm('Chat clear karein?')){document.getElementById('messages').innerHTML='';appendSystem('🧹 Chat clear');}}
+
+function isOnlyEmoji(s){return /^(\p{Emoji_Presentation}|\p{Extended_Pictographic}|\s)+$/u.test(s)&&s.trim().length<=8;}
 
 function showNotif(msg){
-  const n=document.createElement('div');
-  n.className='notif';
-  n.textContent=msg;
-  document.body.appendChild(n);
-  setTimeout(()=>n.remove(),3000);
+  const n=document.createElement('div');n.className='notif';n.textContent=msg;
+  document.body.appendChild(n);setTimeout(()=>n.remove(),3000);
 }
-
-function getTime(){
-  const n=new Date();
-  return n.getHours()+':'+String(n.getMinutes()).padStart(2,'0');
-}
-
-function escHtml(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
+function getTime(){const n=new Date();return n.getHours()+':'+String(n.getMinutes()).padStart(2,'0');}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 </script>
 </body>
 </html>
