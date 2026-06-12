@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatApp — Real Time</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f0f2f5; height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+  /* LOGIN SCREEN */
+  #login-screen {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 36px;
+    width: 360px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    text-align: center;
+  }
+  #login-screen .logo { font-size: 48px; margin-bottom: 8px; }
+  #login-screen h1 { font-size: 22px; font-weight: 700; color: #111; margin-bottom: 4px; }
+  #login-screen p { font-size: 13px; color: #888; margin-bottom: 28px; }
+  #login-screen input {
+    width: 100%; padding: 13px 16px; border-radius: 10px;
+    border: 1.5px solid #e0e0e0; font-size: 15px; color: #222;
+    outline: none; margin-bottom: 12px; transition: border .2s;
+  }
+  #login-screen input:focus { border-color: #25D366; }
+  #login-screen button {
+    width: 100%; padding: 13px; border-radius: 10px;
+    background: #25D366; color: #fff; font-size: 15px;
+    font-weight: 600; border: none; cursor: pointer; transition: background .2s;
+  }
+  #login-screen button:hover { background: #1ebe5d; }
+
+  /* WAITING SCREEN */
+  #wait-screen {
+    background: #fff; border-radius: 16px; padding: 40px 36px;
+    width: 380px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); text-align: center; display: none;
+  }
+  #wait-screen h2 { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 6px; }
+  #wait-screen p { font-size: 13px; color: #888; margin-bottom: 20px; }
+  .room-box {
+    background: #f0fdf4; border: 2px dashed #25D366; border-radius: 12px;
+    padding: 16px; margin-bottom: 20px;
+  }
+  .room-box span { font-size: 28px; font-weight: 700; color: #25D366; letter-spacing: 3px; }
+  .copy-btn {
+    display: inline-block; margin-top: 8px; padding: 6px 18px;
+    background: #25D366; color: #fff; border-radius: 8px;
+    font-size: 13px; cursor: pointer; border: none; font-weight: 600;
+  }
+  .divider { color: #ccc; margin: 16px 0; font-size: 13px; }
+  #wait-screen input {
+    width: 100%; padding: 12px 16px; border-radius: 10px;
+    border: 1.5px solid #e0e0e0; font-size: 15px; color: #222;
+    outline: none; margin-bottom: 10px; text-align: center; letter-spacing: 2px;
+    text-transform: uppercase; transition: border .2s;
+  }
+  #wait-screen input:focus { border-color: #25D366; }
+  #join-btn {
+    width: 100%; padding: 13px; border-radius: 10px;
+    background: #128C7E; color: #fff; font-size: 15px;
+    font-weight: 600; border: none; cursor: pointer;
+  }
+  #status-msg { font-size: 13px; color: #888; margin-top: 12px; min-height: 20px; }
+
+  /* CHAT SCREEN */
+  #chat-screen {
+    display: none; flex-direction: column;
+    width: 420px; height: 620px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12); overflow: hidden;
+  }
+  #chat-header {
+    background: #075E54; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .h-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 16px; color: #fff;
+  }
+  .h-info .h-name { font-size: 16px; font-weight: 600; color: #fff; }
+  .h-info .h-status { font-size: 12px; color: #a8d5c2; }
+  #messages {
+    flex: 1; overflow-y: auto; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+    background: #ECE5DD;
+  }
+  .msg { max-width: 72%; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 1.5; word-break: break-word; }
+  .msg .time { font-size: 11px; margin-top: 3px; text-align: right; }
+  .msg.sent { align-self: flex-end; background: #DCF8C6; color: #111; border-bottom-right-radius: 3px; }
+  .msg.sent .time { color: #777; }
+  .msg.recv { align-self: flex-start; background: #fff; color: #111; border-bottom-left-radius: 3px; }
+  .msg.recv .time { color: #aaa; }
+  .msg.system { align-self: center; background: rgba(0,0,0,0.08); color: #555; font-size: 12px; padding: 4px 14px; border-radius: 20px; }
+  #input-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; background: #f0f0f0; border-top: 1px solid #e0e0e0;
+  }
+  #msg-input {
+    flex: 1; padding: 10px 16px; border-radius: 24px;
+    border: none; background: #fff; font-size: 14px; color: #222;
+    outline: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  #send-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #25D366; border: none; color: #fff;
+    font-size: 20px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  #send-btn:active { transform: scale(0.93); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="logo">💬</div>
+  <h1>ChatApp</h1>
+  <p>Real-time chat — koi account nahi chahiye</p>
+  <input type="text" id="user-name" placeholder="Apna naam likho" maxlength="20">
+  <input type="tel" id="user-phone" placeholder="Apna phone number (optional)" maxlength="15">
+  <button onclick="doLogin()">Aage Badho →</button>
+</div>
+
+<!-- WAIT / CONNECT -->
+<div id="wait-screen">
+  <h2>👋 Hello, <span id="display-name"></span>!</h2>
+  <p>Neeche apna Room ID dosto ko share karo <b>ya</b> dost ka Room ID daalo aur connect karo</p>
+  <div class="room-box">
+    <div style="font-size:13px;color:#555;margin-bottom:4px">Tera Room ID</div>
+    <span id="my-room-id">---</span><br>
+    <button class="copy-btn" onclick="copyRoom()">📋 Copy ID</button>
+  </div>
+  <div class="divider">— YA —</div>
+  <input type="text" id="friend-room-input" placeholder="Dost ka Room ID daalo" maxlength="6">
+  <button id="join-btn" onclick="connectFriend()">Dost Se Connect Karo 🔗</button>
+  <div id="status-msg">⏳ Dost ka intezaar hai...</div>
+</div>
+
+<!-- CHAT -->
+<div id="chat-screen">
+  <div id="chat-header">
+    <div class="h-avatar" id="friend-avatar">?</div>
+    <div class="h-info">
+      <div class="h-name" id="friend-name-header">Connecting...</div>
+      <div class="h-status" id="conn-status">connecting...</div>
+    </div>
+  </div>
+  <div id="messages"></div>
+  <div id="input-row">
+    <input type="text" id="msg-input" placeholder="Message likho..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button id="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+let myName = '', myPhone = '', peer, conn, friendName = '';
+
+function doLogin() {
+  const n = document.getElementById('user-name').value.trim();
+  if (!n) { alert('Naam zaroori hai!'); return; }
+  myName = n;
+  myPhone = document.getElementById('user-phone').value.trim();
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('wait-screen').style.display = 'block';
+  document.getElementById('display-name').textContent = myName;
+  initPeer();
+}
+
+function initPeer() {
+  const roomId = Math.random().toString(36).substr(2, 6).toUpperCase();
+  peer = new Peer(roomId, { debug: 0 });
+  peer.on('open', id => {
+    document.getElementById('my-room-id').textContent = id;
+  });
+  peer.on('connection', c => {
+    conn = c;
+    setupConn();
+  });
+  peer.on('error', e => {
+    document.getElementById('status-msg').textContent = '❌ Error: ' + e.type + ' — Page reload karo';
+  });
+}
+
+function copyRoom() {
+  const id = document.getElementById('my-room-id').textContent;
+  navigator.clipboard.writeText(id).then(() => alert('Room ID copy ho gaya: ' + id));
+}
+
+function connectFriend() {
+  const fid = document.getElementById('friend-room-input').value.trim().toUpperCase();
+  if (fid.length < 4) { alert('Sahi Room ID daalo!'); return; }
+  document.getElementById('status-msg').textContent = '🔄 Connect ho raha hai...';
+  conn = peer.connect(fid, { reliable: true });
+  setupConn();
+}
+
+function setupConn() {
+  conn.on('open', () => {
+    conn.send(JSON.stringify({ type: 'handshake', name: myName, phone: myPhone }));
+    document.getElementById('status-msg').textContent = '✅ Connected!';
+  });
+  conn.on('data', data => {
+    const d = JSON.parse(data);
+    if (d.type === 'handshake') {
+      friendName = d.name;
+      openChatScreen();
+    } else if (d.type === 'msg') {
+      appendMsg(d.text, 'recv', d.name, d.time);
+    }
+  });
+  conn.on('close', () => {
+    appendMsg(friendName + ' ne chat chhod di 😢', 'system', '', '');
+    document.getElementById('conn-status').textContent = 'disconnected';
+    document.getElementById('conn-status').style.color = '#ff6b6b';
+  });
+  conn.on('error', e => {
+    document.getElementById('status-msg').textContent = '❌ Connection failed — ID check karo';
+  });
+}
+
+function openChatScreen() {
+  document.getElementById('wait-screen').style.display = 'none';
+  const cs = document.getElementById('chat-screen');
+  cs.style.display = 'flex';
+  document.getElementById('friend-name-header').textContent = friendName;
+  document.getElementById('friend-avatar').textContent = friendName.charAt(0).toUpperCase();
+  document.getElementById('conn-status').textContent = 'online ✅';
+  appendMsg(friendName + ' se connected ho gaye! 🎉', 'system', '', '');
+  document.getElementById('msg-input').focus();
+}
+
+function sendMessage() {
+  if (!conn || !conn.open) { alert('Pehle connect karo!'); return; }
+  const inp = document.getElementById('msg-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const now = new Date();
+  const t = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+  conn.send(JSON.stringify({ type: 'msg', text: txt, name: myName, time: t }));
+  appendMsg(txt, 'sent', myName, t);
+  inp.value = '';
+}
+
+function appendMsg(text, type, name, time) {
+  const box = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  if (type === 'system') {
+    div.textContent = text;
+  } else {
+    div.innerHTML = `<div>${text}</div><div class="time">${time}</div>`;
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+</script>
+</body>
+</html>
